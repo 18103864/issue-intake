@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum Status {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model Issue {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  priority    Priority
+  category    String
+  status      Status
+  summary     String?
+  nextAction  String?
+  aiSource    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
